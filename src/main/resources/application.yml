@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: job-application-tracker
+  datasource:
+    url: jdbc:h2:file:./data/tracker
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    # Override in production: export JWT_SECRET=<random string of 32+ characters>
+    secret: ${JWT_SECRET:dev-only-secret-change-me-in-production-0123456789}
+    expiration-ms: 86400000   # 24 hours

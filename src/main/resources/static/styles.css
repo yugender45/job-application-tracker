@@ -1,0 +1,89 @@
+:root {
+  --page: #eef1f4;
+  --surface: #ffffff;
+  --ink: #1c2733;
+  --muted: #5b6875;
+  --line: #d6dce3;
+  --primary: #1f4fa3;
+  --danger: #a8324a;
+  --wishlist: #6f7b88;
+  --applied: #2f6fde;
+  --interview: #b9730a;
+  --offer: #1c8458;
+  --rejected: #b4415a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+button.link { border: 0; background: none; color: var(--primary); padding: 4px 0; text-align: left; }
+:focus-visible { outline: 3px solid #8fb2ee; outline-offset: 2px; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); min-height: 1.4em; font-size: 14px; }
+
+label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fff;
+  font-weight: 400;
+}
+
+.auth { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.auth-card { width: min(380px, 100%); background: var(--surface); padding: 28px; border-radius: 10px; border: 1px solid var(--line); }
+.auth-card h1 { font-size: 28px; }
+.lede { color: var(--muted); margin: 4px 0 20px; }
+.auth-card .primary { width: 100%; margin: 4px 0 8px; padding: 10px; }
+
+.topbar { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 20px 24px 8px; }
+.topbar h1 { font-size: 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.board { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 14px; padding: 16px 24px 32px; overflow-x: auto; align-items: start; }
+.column { background: #e2e7ed; border-radius: 8px; padding: 12px; border-top: 4px solid var(--wishlist); min-height: 160px; }
+.column.s-applied { border-top-color: var(--applied); }
+.column.s-interview { border-top-color: var(--interview); }
+.column.s-offer { border-top-color: var(--offer); }
+.column.s-rejected { border-top-color: var(--rejected); }
+.column h2 { font-size: 15px; display: flex; justify-content: space-between; margin-bottom: 10px; }
+.count { color: var(--muted); font-weight: 400; }
+.empty { color: var(--muted); font-size: 14px; }
+
+.card { background: var(--surface); border-radius: 6px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--line); }
+.card h3 { font-size: 16px; }
+.card .role { color: var(--muted); }
+.card .meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.card .meta a { color: var(--primary); }
+.card .notes { font-size: 13px; margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.card .row { display: flex; gap: 6px; margin-top: 10px; align-items: center; }
+.card select { padding: 4px 6px; font-size: 13px; flex: 1; }
+.card button { padding: 4px 10px; font-size: 13px; }
+.card button.danger { color: var(--danger); }
+
+dialog { border: 0; border-radius: 10px; padding: 24px; width: min(560px, calc(100% - 32px)); }
+dialog::backdrop { background: rgba(28, 39, 51, .45); }
+dialog h2 { margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 6px; }
+
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .topbar, .board { padding-left: 14px; padding-right: 14px; } }
+@media (prefers-reduced-motion: no-preference) { button { transition: border-color .15s; } }
